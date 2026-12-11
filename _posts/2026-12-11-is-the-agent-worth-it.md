@@ -4,6 +4,7 @@ title: "Is the agent worth it? A formula for the human time it saves"
 description: "An AI ops agent behind a checker and human approvals is only worth running if it saves human time. A simple formula says when it does: coverage scales the saving, and the one-shot rate decides whether there is one."
 redirect_from: /agent-worth-it/
 image: /assets/img/posts/agent-worth-it-card.png
+math: true
 ---
 
 An AI ops agent is only worth running if it takes less human time than the way you work today. In [planproof][repo], every step from investigation to fix goes through a small checker, the kernel, and some steps wait for a person to approve. That safety is not free. So I wanted a simple way to say when the whole pipeline pays for itself, and what number to aim for. It is the test the [Google SRE Workbook][toil] sets for any automation that removes toil: the time it saves must at least repay the time it costs. I don't have measured planproof numbers yet, so every number in this post is an illustration, not a result.
@@ -43,23 +44,23 @@ Every term below is an expected cost in units of T, so the terms can be added.
 - A covered incident costs the approval, a·r, which you pay whether or not the fix works.
 - With chance 1 − p the fix fails. Then a person still fixes it by hand (1) and cleans up the bad attempt (k).
 
-```text
-H / T = (1 − c) + c · [ a·r + (1 − p)(1 + k) ]
-```
+$$
+\frac{H}{T} = (1 - c) + c\,\big[\,a r + (1 - p)(1 + k)\,\big]
+$$
 
 The saving is what is left of the manual cost of 1:
 
-```text
-S = 1 − H / T = c · [ 1 − a·r − (1 − p)(1 + k) ]
-```
+$$
+S = 1 - \frac{H}{T} = c\,\big[\,1 - a r - (1 - p)(1 + k)\,\big]
+$$
 
 ## Why p looks odd in the short form
 
 Expand (1 − p)(1 + k). The 1 in the bracket cancels against part of it, and you get the short form:
 
-```text
-S = c · [ p − a·r − (1 − p)·k ]
-```
+$$
+S = c\,\big[\,p - a r - (1 - p)\,k\,\big]
+$$
 
 This looks like a probability minus a rate, but it is not. The p here really is 1 − (1 − p): a manual fix of cost 1 that you avoid with probability p. Every term is still a probability times a cost in units of T. The unfolded form is easier to trust, and the short form is easier to reason with.
 
@@ -71,9 +72,9 @@ The model assumes you pay for the approval even when the fix fails. I think that
 
 **The one-shot rate decides if there is any saving.** S is positive only when the bracket is positive:
 
-```text
-p > (k + a·r) / (1 + k)
-```
+$$
+p > \frac{k + a r}{1 + k}
+$$
 
 As an illustration, take approval at 10% of the work (a·r = 0.1). Then the break-even point depends on how much a bad attempt costs:
 
