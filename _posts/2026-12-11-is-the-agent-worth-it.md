@@ -3,6 +3,7 @@ layout: post
 title: "Is the agent worth it? A formula for the human time it saves"
 description: "An AI ops agent behind a checker and human approvals is only worth running if it saves human time. A simple formula says when it does: coverage scales the saving, and the one-shot rate decides whether there is one."
 redirect_from: /agent-worth-it/
+image: /assets/img/posts/agent-worth-it-card.png
 ---
 
 An AI ops agent is only worth running if it takes less human time than the way you work today. In [planproof][repo], every step from investigation to fix goes through a small checker, the kernel, and some steps wait for a person to approve. That safety is not free. So I wanted a simple way to say when the whole pipeline pays for itself, and what number to aim for. It is the test the [Google SRE Workbook][toil] sets for any automation that removes toil: the time it saves must at least repay the time it costs. I don't have measured planproof numbers yet, so every number in this post is an illustration, not a result.
