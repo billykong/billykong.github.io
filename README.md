@@ -19,6 +19,8 @@ Give every post a short address with `redirect_from`: one to three words, lowerc
 
 Add `mermaid: true` to render ```` ```mermaid ```` blocks.
 
+Add `math: true` to typeset LaTeX with KaTeX: `$$...$$` on its own lines is a display formula, `$$...$$` inside a sentence is inline. In such a post, escape a literal `$$`, and write `|` inside a formula in a table as `\vert`.
+
 ## Preview locally
 
 With Docker, no Ruby needed. Run it from this repo's folder (it mounts `$PWD`):
