@@ -16,7 +16,7 @@ An AI ops agent is only worth running if it takes less human time than the way y
 - Coverage only scales the saving. The one-shot rate decides if there is any saving at all.
 - With illustrative guesses (a·r = 0.1, k = 0.5), p must beat 0.4 just to break even.
 - The bar I suggest: E = c × p of at least 0.5, with p of at least 0.7 on the incidents the kernel covers.
-- Then compare S with your real alternative, like an engineer with a chat copilot, on the same replayed incidents.
+- Then compare S with your real alternative, like an engineer with an agent session, on the same replayed incidents.
 
 ## The pipeline in one paragraph
 
@@ -118,7 +118,7 @@ Why not track S itself? S depends on r and k, which are hard to measure early. E
 
 ## Measure it against the alternative
 
-A positive S only means the pipeline beats doing everything by hand. That is not the real competitor. The real one is probably an engineer with a chat copilot, who may get faster too. Don't assume it: in [METR's 2025 trial][metr], experienced open-source developers took 19% longer with AI tools, while believing they were faster. Replay the same past incidents through both, measure the human time, and compute each saving. planproof is worth having only if its S is higher, or if the two are close and the kernel buys safety the copilot can't.
+A positive S only means the pipeline beats doing everything by hand. That is not the real competitor. The real one is probably an engineer with an agent session, who may get faster too. Don't assume it: in [METR's 2025 trial][metr], experienced open-source developers took 19% longer with AI tools, while believing they were faster. Replay the same past incidents through both, measure the human time, and compute each saving. planproof is worth having only if its S is higher, or if the two are close and the kernel buys safety the agent session can't.
 
 ## What the model leaves out
 
@@ -134,7 +134,7 @@ A positive S only means the pipeline beats doing everything by hand. That is not
 - Coverage scales the saving. The one-shot rate decides whether there is a saving.
 - Make bad attempts cheap (small k) and the bar for p drops.
 - Track E = c × p and p on replayed incidents, and aim for E ≥ 0.5 and p ≥ 0.7.
-- Then beat the copilot, not just the manual baseline.
+- Then beat the engineer with an agent session, not just the manual baseline.
 
 *Claude drafted this post and I edited it.*
 
