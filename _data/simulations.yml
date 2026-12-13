@@ -1,0 +1,20 @@
+# Simulations shown on the home page, newest first.
+# Fields:
+#   title      the episode's name
+#   episode    episode number (optional)
+#   blurb      one or two sentences for the card
+#   thumbnail  16:9 image under /assets/img/simulations/ (1280x720 is fine)
+#   play       link to the browser game
+#   post       URL of the blog post it goes with (optional). When it matches a
+#              post, the home page links the two both ways: the simulation card
+#              shows the post, and the post card gets a "has a game" tag and a
+#              Play link.
+#   video      YouTube link (optional; the "Watch" button shows only when set)
+
+- title: "Is the agent worth it?"
+  episode: 1
+  blurb: "Two tiny towns, forty incidents, one AI agent. Change how often the agent is right and what its mistakes cost, and find out when it saves human time."
+  thumbnail: /assets/img/simulations/ep01-agent-worth-it.jpg
+  play: /agent-worth-it-game/
+  post: /2026/12/11/is-the-agent-worth-it.html
+  video:

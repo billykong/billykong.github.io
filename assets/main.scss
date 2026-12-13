@@ -1,0 +1,541 @@
+---
+# Front matter tells Jekyll to compile this file. It replaces minima's own
+# assets/main.scss: it sets minima's variables, imports minima, then layers
+# the look of the /agent-worth-it-game/ on top (cream paper, Fredoka, pills).
+---
+
+// ---- Palette (from the game) ------------------------------------------------
+$ink:    #2B3350;
+$soft:   #5D6380;   // secondary text, 5.6:1 on paper
+$paper:  #FFFBF3;
+$sand:   #F8DBB9;   // page background
+$line:   #EAD6BC;
+$blue:   #4375DB;   // decoration only
+$blue-text: #3565C4; // links and buttons: 5.3:1 on paper
+$green:  #2E9A69;   // decoration only
+$green-dark: #237A52; // buttons with white text: 5.4:1
+$red:    #D94F5C;   // decoration only
+$red-dark: #C23A48;
+$yellow: #FFC94D;
+
+$heading-font: Fredoka, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+// Fredoka ships only Medium and SemiBold and no italics, which reads heavy in
+// long posts; body text uses the platform's own sans (rounded where there is one).
+$body-font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+$shadow: 0 2px 0 rgba(43, 51, 80, .05), 0 12px 28px -14px rgba(43, 51, 80, .30);
+$shadow-lift: 0 2px 0 rgba(43, 51, 80, .05), 0 18px 34px -14px rgba(43, 51, 80, .38);
+
+// ---- minima's variables ---------------------------------------------------
+$base-font-family: $body-font;
+$base-font-size:   18px;
+$base-line-height: 1.7;
+$text-color:       $ink;
+$background-color: $sand;
+$brand-color:      $blue-text;
+$grey-color:       $soft;
+$grey-color-light: $line;
+$grey-color-dark:  $ink;
+$content-width:    820px;
+$spacing-unit:     30px;
+
+@import "minima";
+
+// ---- Fonts ------------------------------------------------------------------
+@font-face { font-family: Fredoka; font-weight: 500; font-display: swap; src: url("fonts/Fredoka-Medium.ttf") format("truetype"); }
+@font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url("fonts/Fredoka-SemiBold.ttf") format("truetype"); }
+
+// ---- Base -------------------------------------------------------------------
+html { -webkit-text-size-adjust: 100%; }
+body {
+  color: $ink;
+  background-color: $sand;
+  background-image: radial-gradient(rgba(255, 251, 243, .6) 1.6px, transparent 1.8px);
+  background-size: 24px 24px;
+  font-family: $body-font;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $heading-font;
+  font-weight: 600;
+  color: $ink;
+  line-height: 1.2;
+  letter-spacing: .005em;
+}
+
+a { color: $blue-text; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: rgba(53, 101, 196, .35); }
+a:visited { color: $blue-text; }
+a:hover { color: $blue-text; text-decoration: underline; text-decoration-color: currentColor; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid $blue-text;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection { background: rgba(255, 201, 77, .55); color: $ink; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.wrapper {
+  max-width: $content-width;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+// ---- Header ------------------------------------------------------------------
+.site-header {
+  border: 0;
+  min-height: 0;
+  padding-top: 18px;
+  position: relative;
+}
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  background: $paper;
+  border-radius: 999px;
+  padding: 8px 10px 8px 20px;
+  box-shadow: $shadow;
+}
+.site-title, .site-title:visited {
+  float: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: $heading-font;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 44px;
+  letter-spacing: 0;
+  color: $ink;
+  text-decoration: none;
+}
+.site-title:hover { color: $ink; text-decoration: none; }
+.logo-dots { display: inline-flex; gap: 3px; }
+.logo-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.logo-dots i:nth-child(1) { background: $blue; }
+.logo-dots i:nth-child(2) { background: $green; }
+.logo-dots i:nth-child(3) { background: $red; }
+.logo-dots i:nth-child(4) { background: $yellow; }
+
+.site-nav {
+  float: none;
+  position: static;
+  line-height: 1;
+  background: none;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  .page-link, .page-link:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-family: $heading-font;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    color: $ink;
+    text-decoration: none;
+  }
+  .page-link:hover { background: #FFF0D6; color: $ink; text-decoration: none; }
+  .page-link:not(:last-child) { margin-right: 0; }
+}
+
+// ---- Page shell --------------------------------------------------------------
+.page-content { padding: 28px 0 40px; }
+
+// Post and page bodies sit on one paper card.
+article.post {
+  background: $paper;
+  border-radius: 28px;
+  box-shadow: $shadow;
+  padding: 44px 48px 40px;
+}
+
+.post-header { margin-bottom: 28px; }
+.post-title, .page-heading {
+  font-family: $heading-font;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin-bottom: 12px;
+}
+.post-meta {
+  font-family: $heading-font;
+  font-weight: 500;
+  font-size: 15px;
+  color: $soft;
+}
+.post-header .post-meta {
+  display: inline-block;
+  background: #FFF0D6;
+  border-radius: 999px;
+  padding: 3px 14px;
+  margin: 0;
+}
+
+// ---- Post body ---------------------------------------------------------------
+.post-content {
+  margin-bottom: 0;
+  font-size: 18px;
+  line-height: 1.7;
+
+  > * { max-width: 68ch; }
+  > div.highlighter-rouge, > .highlight, > table, > .katex-display, > p > .katex-display, > figure, > img { max-width: none; }
+
+  h2 { font-size: 28px; margin: 1.8em 0 .5em; }
+  h3 { font-size: 22px; margin: 1.5em 0 .4em; }
+  h4 { font-size: 19px; margin: 1.3em 0 .3em; }
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: .5em; height: .5em;
+    margin-right: .4em;
+    border-radius: 50%;
+    background: $yellow;
+    box-shadow: 0 0 0 3px rgba(255, 201, 77, .3);
+    vertical-align: .1em;
+  }
+
+  p, ul, ol, dl, pre, table, blockquote, .highlight { margin-bottom: 1.1em; }
+  li { margin-bottom: .3em; }
+  li > ul, li > ol { margin-top: .3em; margin-bottom: .2em; }
+  ul, ol { margin-left: 1.4em; }
+  ul > li::marker { color: $blue; }
+  ol > li::marker { color: $blue-text; font-family: $heading-font; font-weight: 600; }
+
+  strong { font-weight: 700; }
+
+  img {
+    border-radius: 18px;
+    box-shadow: $shadow;
+  }
+
+  hr {
+    border: 0;
+    border-top: 3px dotted $line;
+    margin: 2.2em auto;
+    max-width: 50%;
+  }
+}
+
+blockquote {
+  color: $ink;
+  font-style: normal;
+  font-size: inherit;
+  letter-spacing: 0;
+  background: #EEF3FF;
+  border-left: 0;
+  border-radius: 16px;
+  padding: 14px 20px;
+  position: relative;
+  > :last-child { margin-bottom: 0; }
+}
+
+// ---- Code ----------------------------------------------------------------------
+code, pre, kbd { font-family: $mono-font; }
+code {
+  font-size: .86em;
+  background: #FFF0D6;
+  border: 0;
+  border-radius: 7px;
+  padding: .12em .4em;
+  color: #3A2F1E;
+}
+pre, div.highlight, .highlight pre {
+  background: #FFFFFF;
+}
+pre {
+  font-size: 15px;
+  line-height: 1.55;
+  border: 2px solid $line;
+  border-radius: 16px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  > code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; }
+}
+.highlight { border-radius: 16px; background: #FFFFFF; }
+.highlighter-rouge .highlight { background: #FFFFFF; }
+
+// ---- Tables --------------------------------------------------------------------
+.post-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid $line;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: $ink;
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+
+  th, td { border: 0; padding: 9px 16px; }
+  th {
+    background: #FFF0D6;
+    font-family: $heading-font;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid $line;
+  }
+  tr:nth-child(even) { background: #FFF9EE; }
+  td + td, th + th { border-left: 1px solid #F3E6D3; }
+}
+
+// ---- KaTeX --------------------------------------------------------------------
+.post-content .katex { font-size: 1.08em; }
+.post-content .katex-display {
+  background: #FFFFFF;
+  border: 2px solid $line;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 0 0 1.1em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+// ---- Home ------------------------------------------------------------------------
+.home { padding-top: 6px; }
+
+.list-heading {
+  font-family: $heading-font;
+  font-size: 26px;
+  font-weight: 600;
+  margin: 8px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.list-heading-dot { width: 16px; height: 16px; border-radius: 50%; display: inline-block; flex: none; }
+.dot-yellow { background: $yellow; box-shadow: 0 0 0 4px rgba(255, 201, 77, .35); }
+.dot-blue { background: $blue; box-shadow: 0 0 0 4px rgba(67, 117, 219, .22); }
+.list-lede { color: $ink; margin: 0 0 16px; font-size: 17px; }
+
+.sims { margin-bottom: 40px; }
+.sim-list, .post-list { list-style: none; margin: 0; padding: 0; }
+.post-list > li.post-card { margin-bottom: 14px; }
+
+.sim-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  background: $paper;
+  border-radius: 28px;
+  padding: 14px 24px 14px 14px;
+  box-shadow: $shadow;
+  margin-bottom: 18px;
+}
+.sim-thumb { display: block; border-radius: 18px; overflow: hidden; line-height: 0; }
+.sim-thumb img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s ease; }
+.sim-thumb:hover img { transform: scale(1.03); }
+.sim-ep {
+  display: inline-block;
+  margin: 0 0 6px;
+  background: $yellow;
+  color: $ink;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-family: $heading-font;
+  font-weight: 600;
+  font-size: 14px;
+}
+.sim-title { font-size: 26px; margin: 0 0 6px; }
+.sim-title a, .sim-title a:visited { color: $ink; text-decoration: none; }
+.sim-title a:hover { color: $blue-text; }
+.sim-blurb { font-size: 16px; line-height: 1.55; color: $ink; margin: 0 0 14px; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+
+.pill, .pill:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid $line;
+  background: #FFFFFF;
+  color: $ink;
+  font-family: $heading-font;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.pill:hover { color: $ink; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(43, 51, 80, .45); }
+.pill-go, .pill-go:visited, .pill-go:hover { background: $green-dark; border-color: $green-dark; color: #FFFFFF; }
+.pill-go::before { content: "▶"; font-size: .7em; margin-right: 8px; }
+.pill-watch, .pill-watch:visited, .pill-watch:hover { background: $red-dark; border-color: $red-dark; color: #FFFFFF; }
+
+.post-card {
+  position: relative;
+  background: $paper;
+  border-radius: 22px;
+  padding: 18px 24px 16px;
+  margin-bottom: 14px;
+  box-shadow: $shadow;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-lift; }
+  &:focus-within { box-shadow: $shadow-lift, 0 0 0 3px $blue-text; }
+
+  .post-meta::before {
+    content: "";
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background: var(--dot, #{$blue});
+    vertical-align: .05em;
+  }
+  &:nth-child(4n+2) { --dot: #{$green}; }
+  &:nth-child(4n+3) { --dot: #{$red}; }
+  &:nth-child(4n+4) { --dot: #{$yellow}; }
+
+  h3 { margin: 2px 0 4px; }
+  .post-link, .post-link:visited {
+    display: block;
+    font-family: $heading-font;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.25;
+    color: $ink;
+    text-decoration: none;
+  }
+  // The whole card is the link's hit area.
+  .post-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .post-link:focus-visible { outline: 0; }
+  .post-link:hover { color: $blue-text; }
+  .post-desc { margin: 0; font-size: 16px; line-height: 1.55; color: $soft; }
+}
+
+.rss-subscribe {
+  font-family: $heading-font;
+  font-weight: 500;
+  color: $soft;
+  margin-top: 18px;
+}
+
+
+// ---- Simulation <-> post links ------------------------------------------------------
+// Yellow marks "simulation" everywhere: the section dot, the episode badge,
+// the tag and ring on a post that has a game.
+.sim-post, .sim-post:visited {
+  display: block;
+  margin-top: 14px;
+  padding: 10px 14px 10px 16px;
+  border-radius: 16px;
+  background: #EEF3FF;
+  border-left: 5px solid $blue;
+  color: $ink;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.sim-post:hover { color: $ink; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(43, 51, 80, .45); }
+.sim-post-label { display: block; font-family: $heading-font; font-weight: 500; font-size: 13px; color: $soft; }
+.sim-post-title { display: block; font-family: $heading-font; font-weight: 600; font-size: 16px; line-height: 1.3; color: $blue-text; }
+
+.post-card.has-sim {
+  box-shadow: $shadow, 0 0 0 3px $yellow;
+  &:hover { box-shadow: $shadow-lift, 0 0 0 3px $yellow; }
+  &:focus-within { box-shadow: $shadow-lift, 0 0 0 3px $blue-text; }
+}
+.post-sim-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: $yellow;
+  color: $ink;
+  font-weight: 600;
+  font-size: 13px;
+}
+.post-card .post-sim, .post-card .post-sim:visited {
+  position: relative;   // sits above the card-wide post link
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 16px;
+  background: #FFF0D6;
+  color: $ink;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+  img { width: 96px; height: 54px; object-fit: cover; border-radius: 11px; display: block; flex: none; }
+}
+.post-card .post-sim:hover { color: $ink; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(43, 51, 80, .45); }
+.post-sim-text { display: flex; flex-direction: column; line-height: 1.25; }
+.post-sim-play { font-family: $heading-font; font-weight: 600; font-size: 16px; color: $green-dark; }
+.post-sim-name { font-family: $heading-font; font-weight: 500; font-size: 14px; color: $soft; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-post:hover, .post-card .post-sim:hover { transform: none; }
+}
+
+// ---- Footer ------------------------------------------------------------------------
+.site-footer {
+  border-top: 0;
+  padding: 10px 0 36px;
+  color: $soft;
+  font-size: 15px;
+}
+.site-footer .wrapper {
+  border-top: 3px dotted rgba(43, 51, 80, .18);
+  padding-top: 24px;
+}
+.footer-heading { font-family: $heading-font; font-weight: 600; font-size: 18px; color: $ink; }
+.footer-col-wrapper { color: $soft; font-size: 15px; }
+.site-footer a, .site-footer a:visited { color: $blue-text; }
+.social-media-list .svg-icon { fill: $soft; }
+
+// ---- Motion and small screens ---------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .post-card:hover, .pill:hover { transform: none; }
+  .sim-thumb:hover img { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .wrapper { padding-left: 12px; padding-right: 12px; }
+  .site-header { padding-top: 12px; }
+  .header-bar { border-radius: 26px; padding: 4px 4px 4px 14px; gap: 0 4px; }
+  .site-title, .site-title:visited { font-size: 18px; gap: 7px; }
+  .logo-dots { gap: 2px; }
+  .logo-dots i { width: 7px; height: 7px; }
+  .site-nav { gap: 0; }
+  .site-nav .page-link { padding: 0 9px; font-size: 15px; }
+  .page-content { padding-top: 20px; }
+
+  article.post { border-radius: 22px; padding: 26px 20px 24px; }
+  .post-title, .page-heading { font-size: 30px; }
+  .post-content { font-size: 17px; line-height: 1.68; }
+  .post-content h2 { font-size: 24px; }
+  .post-content h3 { font-size: 20px; }
+  .post-content ul, .post-content ol { margin-left: 1.2em; }
+  .post-content table { font-size: 15px; th, td { padding: 8px 12px; } }
+  pre { font-size: 14px; padding: 12px 14px; }
+
+  .sim-card { grid-template-columns: 1fr; gap: 12px; padding: 10px 10px 18px; border-radius: 24px; }
+  .sim-body { padding: 0 8px; }
+  .sim-title { font-size: 23px; }
+  .post-card { padding: 16px 18px 14px; border-radius: 20px; }
+  .post-card .post-link { font-size: 20px; }
+  .list-heading { font-size: 23px; }
+}
