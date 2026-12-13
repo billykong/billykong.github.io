@@ -18,6 +18,8 @@ An AI ops agent is only worth running if it takes less human time than the way y
 - The bar I suggest: E = c × p of at least 0.5, with p of at least 0.7 on the incidents the kernel covers.
 - Then compare S with your real alternative, like an engineer with an agent session, on the same replayed incidents.
 
+To get a feel for the formula, try [the small browser game][game]: two toy towns face the same 40 incidents, and you tune the agent to see when it saves time.
+
 ## The pipeline in one paragraph
 
 An alert comes in. The agent investigates with read-only actions, then proposes a fix as a plan. The kernel checks each step of the plan, and some steps need a person to approve. An executor runs the plan, and a check confirms the fix worked. If the kernel can't express an action the incident needs, a person does the whole thing by hand. I wrote about how the kernel checks a plan in an earlier post, ["Don't trust the AI's plan. Trust a checker small enough to read."][planproof]
@@ -145,3 +147,4 @@ A positive S only means the pipeline beats doing everything by hand. That is not
 [ironies]: https://en.wikipedia.org/wiki/Ironies_of_Automation
 [metr]: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
 [codex]: https://arxiv.org/abs/2107.03374
+[game]: /agent-worth-it-game/
