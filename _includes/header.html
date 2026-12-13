@@ -1,0 +1,18 @@
+<header class="site-header" role="banner">
+  <div class="wrapper">
+    <div class="header-bar">
+      <a class="site-title" rel="author" href="{{ "/" | relative_url }}"><span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>{{ site.title | escape }}</a>
+      <nav class="site-nav" aria-label="Site">
+        <a class="page-link" href="{{ "/#sims-heading" | relative_url }}">Simulations</a>
+        {%- assign default_paths = site.pages | map: "path" -%}
+        {%- assign page_paths = site.header_pages | default: default_paths -%}
+        {%- for path in page_paths -%}
+          {%- assign my_page = site.pages | where: "path", path | first -%}
+          {%- if my_page.title -%}
+          <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    </div>
+  </div>
+</header>

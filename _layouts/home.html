@@ -1,0 +1,61 @@
+---
+layout: default
+---
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  {%- if site.data.simulations and site.data.simulations.size > 0 -%}
+  <section class="sims" aria-labelledby="sims-heading">
+    <h2 id="sims-heading" class="list-heading"><span class="list-heading-dot dot-yellow" aria-hidden="true"></span>Simulations</h2>
+    <p class="list-lede">Small tabletop worlds you can play with in the browser. Each one turns a post's idea into knobs you can turn.</p>
+    <ul class="sim-list">
+      {%- for sim in site.data.simulations -%}
+      <li class="sim-card">
+        <a class="sim-thumb" href="{{ sim.play | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ sim.thumbnail | relative_url }}" alt="" width="1280" height="720" loading="lazy">
+        </a>
+        <div class="sim-body">
+          {%- if sim.episode -%}<p class="sim-ep">Episode {{ sim.episode }}</p>{%- endif -%}
+          <h3 class="sim-title"><a href="{{ sim.play | relative_url }}">{{ sim.title | escape }}</a></h3>
+          {%- if sim.blurb -%}<p class="sim-blurb">{{ sim.blurb | escape }}</p>{%- endif -%}
+          <p class="sim-actions">
+            <a class="pill pill-go" href="{{ sim.play | relative_url }}">Play<span class="visually-hidden"> {{ sim.title | escape }}</span></a>
+            {%- if sim.post -%}
+            <a class="pill" href="{{ sim.post | relative_url }}">Read the post<span class="visually-hidden"> for {{ sim.title | escape }}</span></a>
+            {%- endif -%}
+            {%- if sim.video -%}
+            <a class="pill pill-watch" href="{{ sim.video }}">Watch<span class="visually-hidden"> the {{ sim.title | escape }} video</span></a>
+            {%- endif -%}
+          </p>
+        </div>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+
+  {%- if site.posts.size > 0 -%}
+  <section class="posts" aria-labelledby="posts-heading">
+    <h2 id="posts-heading" class="list-heading"><span class="list-heading-dot dot-blue" aria-hidden="true"></span>{{ page.list_title | default: "Posts" }}</h2>
+    <ul class="post-list">
+      {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+      {%- for post in site.posts -%}
+      <li class="post-card">
+        <span class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time></span>
+        <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {%- if post.description -%}
+        <p class="post-desc">{{ post.description | escape }}</p>
+        {%- elsif site.show_excerpts -%}
+        {{ post.excerpt }}
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+    <p class="rss-subscribe">Subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
+  </section>
+  {%- endif -%}
+</div>
