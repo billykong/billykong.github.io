@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Is the agent worth it? The game</title>
+<meta name="claude:search" content="A small browser game with a 3D tabletop of two tiny towns. One fixes incidents by hand, the other has an AI agent robot. The player changes how often the agent is right, how much it covers and how costly mistakes are, runs shifts, and solves short missions about when the agent saves human time.">
+<meta name="description" content="Two tiny towns, forty incidents, one AI agent. Change the settings and find out when the agent saves human time.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<section id="stage" aria-label="Two toy towns. The left town fixes incidents by hand, the right town has the agent.">
+  <canvas id="scene"></canvas>
+  <div id="tags" aria-hidden="true"><b id="tHand" class="num hand"></b><b id="tAgent" class="num"></b><span id="tL">By hand</span><span id="tR">With the agent</span></div>
+  <p id="key"><i class="hand"></i>fix by hand <i class="appr"></i>approve <i class="clean"></i>clean up</p>
+  <button id="sound" type="button" aria-pressed="true">Sound on</button>
+</section>
+<section id="panel">
+  <h1>Is the agent worth it?</h1>
+  <nav id="steps" aria-label="Missions"></nav>
+  <h2 id="name"></h2><p id="text"></p>
+  <div id="sliders"></div>
+  <p id="points" hidden></p>
+  <div id="acts"><button id="shift" type="button" class="main">Run a shift</button><button id="many" type="button">Run 10,000 shifts</button></div>
+  <div id="choice" hidden><button id="ship" type="button" class="main">Ship it</button><button id="hold" type="button">Not yet</button></div>
+  <div id="out" aria-live="polite"></div>
+  <figure id="chartBox" hidden><svg id="chart" role="img"></svg><figcaption>Human time saved per shift, compared with fixing everything by hand</figcaption></figure>
+  <button id="next" type="button" class="main" hidden>Next mission</button>
+  <details><summary>How it works</summary>
+    <p>One block is the human time of one manual fix. When the agent tries an incident, a person spends a little time approving. If the fix works, that is all. If it fails, a person still fixes it by hand and then cleans up.</p>
+    <p>Average saving = tries × [right − approval − wrong × clean-up]</p>
+    <p>All numbers are illustrations, not measurements.</p>
+    <p><a href="https://billykong.github.io/2026/12/11/is-the-agent-worth-it.html">Read the post behind the model</a></p></details>
+</section>
+</main>
+<script src="game.js"></script>
+</body></html>
