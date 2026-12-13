@@ -431,6 +431,64 @@ pre {
   margin-top: 18px;
 }
 
+
+// ---- Simulation <-> post links ------------------------------------------------------
+// Yellow marks "simulation" everywhere: the section dot, the episode badge,
+// the tag and ring on a post that has a game.
+.sim-post, .sim-post:visited {
+  display: block;
+  margin-top: 14px;
+  padding: 10px 14px 10px 16px;
+  border-radius: 16px;
+  background: #EEF3FF;
+  border-left: 5px solid $blue;
+  color: $ink;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.sim-post:hover { color: $ink; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(43, 51, 80, .45); }
+.sim-post-label { display: block; font-family: $heading-font; font-weight: 500; font-size: 13px; color: $soft; }
+.sim-post-title { display: block; font-family: $heading-font; font-weight: 600; font-size: 16px; line-height: 1.3; color: $blue-text; }
+
+.post-card.has-sim {
+  box-shadow: $shadow, 0 0 0 3px $yellow;
+  &:hover { box-shadow: $shadow-lift, 0 0 0 3px $yellow; }
+  &:focus-within { box-shadow: $shadow-lift, 0 0 0 3px $blue-text; }
+}
+.post-sim-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: $yellow;
+  color: $ink;
+  font-weight: 600;
+  font-size: 13px;
+}
+.post-card .post-sim, .post-card .post-sim:visited {
+  position: relative;   // sits above the card-wide post link
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 16px;
+  background: #FFF0D6;
+  color: $ink;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+  img { width: 96px; height: 54px; object-fit: cover; border-radius: 11px; display: block; flex: none; }
+}
+.post-card .post-sim:hover { color: $ink; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(43, 51, 80, .45); }
+.post-sim-text { display: flex; flex-direction: column; line-height: 1.25; }
+.post-sim-play { font-family: $heading-font; font-weight: 600; font-size: 16px; color: $green-dark; }
+.post-sim-name { font-family: $heading-font; font-weight: 500; font-size: 14px; color: $soft; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-post:hover, .post-card .post-sim:hover { transform: none; }
+}
+
 // ---- Footer ------------------------------------------------------------------------
 .site-footer {
   border-top: 0;

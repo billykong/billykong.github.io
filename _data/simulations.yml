@@ -5,7 +5,10 @@
 #   blurb      one or two sentences for the card
 #   thumbnail  16:9 image under /assets/img/simulations/ (1280x720 is fine)
 #   play       link to the browser game
-#   post       link to the blog post that explains it (optional)
+#   post       URL of the blog post it goes with (optional). When it matches a
+#              post, the home page links the two both ways: the simulation card
+#              shows the post, and the post card gets a "has a game" tag and a
+#              Play link.
 #   video      YouTube link (optional; the "Watch" button shows only when set)
 
 - title: "Is the agent worth it?"
